@@ -1,0 +1,9 @@
+utilsez le fichier @budget.txt comme guide 
+
+l'ecran parametre ne veut pas s'afficher j'ai la flemme d'arranger mais les restes ils fonctionnent
+
+j'ai deja debute le backend l'authentification fonction cree to compte 
+
+J2K essaye de te concentrer sur l'usage vocale et machin truc, ajout l'icon sur le dashboard au dessus a droit, si je termine avec le back on continue a deux 
+
+JE HAIS Kivy

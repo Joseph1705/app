@@ -1,0 +1,7 @@
+---
+name: kivymd
+description: This is a new rule
+---
+
+Always consult the @kivyMD or https://kivymd.readthedocs.io/en/latest/, which is the documentation of KivyMD, for the integration of any Material Design, to avoid vibe coding a deprecated designs and modules
+

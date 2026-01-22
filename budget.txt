@@ -1,0 +1,260 @@
+CAHIER DES CHARGES Application Mobile : MonBudget
+Auteur : RMA Grp
+Projet : Application mobile de gestion financière personnelle
+Technologies : Python — Kivy — KivyMD — SQLite — Reconnaissance vocale
+1. Présentation du projet
+1.1. Contexte
+La gestion financière personnelle reste un défi pour de nombreuses personnes : suivi manuel, 
+manque de visibilité, outils trop complexes ou trop techniques. Les utilisateurs recherchent 
+aujourd’hui des applications simples, intuitives et intelligentes pour organiser leurs finances sans 
+effort.
+1.2. Problématique
+Les applications existantes sont souvent :
+• Trop lourdes,
+• Non personnalisables,
+• Complexes à utiliser,
+• Ou dépourvues d’options innovantes comme l’analyse vocale.
+1.3. Solution proposée
+MonBudget est une application mobile multiplateforme Android/iOS permettant :
+• De suivre ses revenus et dépenses,
+• De définir des budgets,
+• D’obtenir des statistiques visuelles,
+• D’interagir par la voix,
+• Et d’utiliser la biométrie pour sécuriser l’accès.
+1.4. Historique du document
+Version 1.0 — Cahier des charges initial.
+2. Objectifs du projet
+2.1. Objectif général
+Développer une application mobile complète, intelligente, ergonomique et sécurisée pour la 
+gestion financière personnelle, incluant une interaction vocale naturelle.
+2.2. Objectifs spécifiques
+• Construire l’application selon une architecture MVC propre et maintenable.
+• Gérer les transactions, catégories et budgets mensuels.
+• Fournir des statiques financières visuelles.
+• Intégrer des commandes vocales pour ajouter/consulter des transactions.
+• Implémenter une authentification sécurisée (mot de passe + biométrie).
+• Assurer une interface multilingue et personnalisable.
+• Couvrir l’ensemble du cycle de développement : conception, développement, tests, 
+documentation.
+2.3. Bénéfices pour l’utilisateur
+• Gain de temps
+• Meilleure visibilité financière
+• Accès rapide via biométrie
+• Application adaptée à sa langue et devise
+• Expérience moderne et intuitive
+3. Périmètre fonctionnel
+3.1. Compte utilisateur
+• Création de compte
+• Login
+• Choix de langue
+• Devise par défaut
+• Sécurité biométrique (facultative)
+3.2. Authentification
+• Mot de passe (hashé)
+• Déverrouillage par empreinte/FaceID
+• Blocage après tentatives infructueuses
+3.3. Gestion des transactions
+• Ajouter une dépense ou un revenu
+• Modifier / supprimer
+• Choisir la catégorie
+• Ajouter une note
+• Ajouter un mode de paiement
+• Historique filtrable
+3.4. Gestion des catégories
+• Catégories par défaut (nourriture, transport, etc.)
+• Catégories personnalisées
+• Catégories liées à l'utilisateur
+3.5. Budgets mensuels
+• Définir un montant limite par catégorie
+• Barre de progression
+• Alertes de dépassement
+3.6. Statistiques
+• Graphiques circulaires (dépenses par catégories)
+• Graphiques linéaires (évolution mensuelle)
+• Résumés mensuels
+• Comparaison revenus / dépenses
+3.7. Commandes vocales
+Fonctions prises en charge :
+• “Ajoute une dépense de 10 dollars pour le transport”
+• “Montre mes dépenses d’aujourd’hui”
+• “Quel est mon solde du mois ?”
+3.8. Paramètres
+• Thème clair/sombre
+• Langue (FR/EN/SW)
+• Devise (FC, USD, EUR, etc.)
+• Gestion biométrie
+• Notifications
+3.9. Exportation
+• Export CSV
+• Export PDF (tableaux simples)
+3.10. Multilingue
+Basé sur un système de clés + table de traduction :
+• Clé : "home_title"
+• Langue : "fr"
+• Texte : "Accueil"
+3.11. Sauvegarde
+• Sauvegarde locale SQLite
+• Prévision possible de synchronisation cloud (non inclus v1)
+4. Spécifications techniques
+4.1. Technologies
+• Python 3.11
+• Kivy / KivyMD
+• SQLite3
+• SpeechRecognition / Vosk (ou API offline)
+• Android/iOS biometrics API
+4.2. Architecture logicielle
+Architecture MVC :
+• Modèle : accès DB, entités, gestion des données
+• Vue : interface KivyMD (fichiers .kv)
+• Contrôleur : logique applicative, actions utilisateur, navigation
+4.3. Routing des écrans
+• Splash
+• Login / Register
+• Biometric Authentication
+• Dashboard
+• Transactions
+• Add / Edit Transaction
+• Statistics
+• Budgets
+• Settings
+4.4. Base de données
+L’application MonBudget aura besoin d’une base de données locale pour stocker toutes les 
+informations utilisateur et financières. La base sera légère, simple et utilisera SQLite (intégrée à 
+Python/Kivy).
+Tables principales envisagées :
+1. Users (Utilisateurs)
+• ID utilisateur (clé primaire)
+• Nom / Prénom
+• Email
+• Mot de passe (hashé)
+• Optionnel : déverrouillage biométrique
+• Langue préférée
+• Devise préférée
+2. Categories
+• ID catégorie (clé primaire)
+• Nom de la catégorie
+• Type : revenu / dépense
+• Liée à un utilisateur
+3. Transactions
+• ID transaction (clé primaire)
+• Utilisateur associé
+• Catégorie associée
+• Montant
+• Type : revenu / dépense
+• Date de la transaction
+• Note / description
+• Mode de paiement
+4. Budgets
+• ID budget (clé primaire)
+• Utilisateur associé
+• Catégorie concernée
+• Montant limite
+• Mois / Année
+5. Voice_commands (Commandes vocales – optionnel)
+• ID commande
+• Utilisateur associé
+• Texte de la commande
+• Action détectée
+• Statut (exécutée / échouée)
+• Date
+6. Translations (Multilingue – optionnel)
+• ID
+• Clé de traduction
+• Langue
+• Texte correspondant
+7. Settings (Paramètres)
+• ID paramètre
+• Utilisateur associé
+• Thème (clair/sombre)
+• Notifications activées / désactivées
+5. Exigences UI/UX
+5.1. Design général
+Basé sur la maquette Figma de l’utilisateur :
+• Style moderne
+• Courbes arrondies
+• Icônes simples
+• Couleurs adaptées au thème finance
+5.2. Navigation
+• Bar supérieure (Dashboard)
+• Onglets de navigation centraux
+• Retour fluide entre écrans
+• Transitions animées
+5.3. Accessibilité
+• Contrastes lisibles
+• Taille de texte ajustable
+• Navigation intuitive
+• Mode sombre optimisé
+• Indications visuelles
+6. Sécurité
+6.1. Données sensibles
+• Hash du mot de passe (bcrypt)
+• Jamais de stockage biométrique brut
+• Token biométrique stocké uniquement localement
+6.2. Communication
+• Pas d'API externe (v1 locale)
+6.3. Protection DB
+• Chiffrement possible (optionnel)
+7. Tests & Qualité
+• Tests unitaires des modules
+• Tests d’interaction vocale
+• Tests UI manuels
+• Tests de performance (temps d’ouverture, fluidité)
+• Tests sur différents écrans Android
+• Validation utilisateur (beta test)
+8. Planification
+Semaine Étape / Objectif Contenu de travail Livrable / Démo
+1 Lancement & 
+conception
+Cahier des charges, étude 
+d’existant, maquette (Figma ou 
+papier)
+Démo 1 : présentation 
+du plan fonctionnel
+2 Architecture & 
+base de données
+Structure du projet, création de la 
+base SQLite, configuration KivyMD
+Prototype de navigation
+3 Gestion des 
+transactions
+Ajout/suppression de revenus et 
+dépenses
+Démo 2 : transactions 
+fonctionnelles
+4 Interface complète Design, navigation fluide, cohérence 
+visuelle
+Interface sans bugs 
+majeurs
+5 Tableau de bord Calculs de soldes, graphiques Démo 3 : statistiques et 
+dashboard
+6 Budgets et alertes Budgets mensuels, alertes de 
+dépassement
+Module budget 
+opérationnel
+7 Extension vocale Bouton micro, exécution de 
+commandes vocales
+Démo 4 : interactions 
+vocales
+8 Finalisation & 
+soutenance
+Rapport final, packaging APK Soutenance et 
+démonstration 
+complète
+9. Contraintes
+• Performance sur appareils bas/moyens de gamme
+• Offline-first
+• Multiplateforme Kivy
+• Reconnaissance vocale sans internet si possible
+10. Livrables
+• Application APK
+• Code source complet
+• Base SQLite
+• Manuel utilisateur
+• Documentation technique
+• Rapport de projet
+• Présentation PowerPoint (soutenance)
+11. Annexes
+• Maquette Figma
+• Diagramme UML
+• Structure DB
+• Schéma de navigation
